@@ -1,0 +1,12 @@
+{
+  "scope": "example",
+  "name": "TimeNamespace",
+  "version": "0.0.1",
+  "main": "./parameter.dara",
+  "libraries": {
+    "time": "./time"
+  },
+  "releases": {
+    "go": "github.com/example/timenamespace/client:v0.0.1"
+  }
+}

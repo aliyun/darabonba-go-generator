@@ -1,0 +1,11 @@
+model Config {}
+init(config: Config);
+@context('LocalWithCtx')
+api local(): string {
+  __request.method = 'GET';
+  __request.pathname = '/';
+  __request.headers = {host = 'localhost'};
+  var time = 'local';
+} returns {
+  return time;
+} runtime {}
