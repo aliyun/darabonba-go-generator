@@ -1,0 +1,12 @@
+import './time' time;
+
+model Config {}
+init(config: Config);
+@context('ModuleWithCtx')
+api module(time_: string): string {
+  __request.method = 'GET';
+  __request.pathname = '/';
+  __request.headers = {host = 'localhost'};
+} returns {
+  return time.get();
+} runtime {}

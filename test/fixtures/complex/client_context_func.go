@@ -3,6 +3,7 @@ package client
 
 import (
   source "github.com/aliyun/darabonba-go-generator/test"
+  "time"
   "io"
   "context"
   "github.com/alibabacloud-go/tea/dara"
@@ -26,7 +27,16 @@ func (client *Client) Complex1WithCtx(ctx context.Context, request *ComplexReque
   for dara.ShouldRetry(_runtime.RetryOptions, retryPolicyContext) {
     _resultErr = nil
     _backoffDelayTime := dara.GetBackoffDelay(_runtime.RetryOptions, retryPolicyContext)
-    dara.Sleep(_backoffDelayTime)
+    _backoffTimer := time.NewTimer(time.Duration(_backoffDelayTime) * time.Millisecond)
+    select {
+      case <-_backoffTimer.C:
+      case <-ctx.Done():
+        _backoffTimer.Stop()
+    }
+    if ctx.Err() != nil {
+      _resultErr = ctx.Err()
+      break
+    }
 
     request_ = dara.NewRequest()
     client.PrintWithCtx(ctx, dara.ToMap(request), dara.String("1"))

@@ -1,0 +1,10 @@
+model Config {}
+init(config: Config);
+@context('TimerWithCtx')
+api timer(_backoffTimer: string): string {
+  __request.method = 'GET';
+  __request.pathname = '/';
+  __request.headers = {host = 'localhost'};
+} returns {
+  return _backoffTimer;
+} runtime {}

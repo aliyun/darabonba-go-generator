@@ -1,0 +1,10 @@
+model Config {}
+init(config: Config);
+@context('HelloWithCtx')
+api hello(time: string): string {
+  __request.method = 'GET';
+  __request.pathname = '/';
+  __request.headers = {host = 'localhost'};
+} returns {
+  return time;
+} runtime {}
