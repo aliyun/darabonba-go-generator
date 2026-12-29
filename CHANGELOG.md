@@ -1,4 +1,8 @@
 # ChangeLog
+## 2.1.7 - 2026-12-28
+> Include the endpoint source and the SDK module version, when available from Go build information, in the User-Agent of generated OpenAPI clients.
+> Make retry backoff in context-aware functions cancellable through the caller's context, while avoiding generated time package and timer name collisions.
+
 ## 2.1.6 - 2026-11-10
 
 > Fixed generated Go exceptions to return their concrete type name when no explicit name is set, so exception-based retry conditions can match errors such as `ServerError`.

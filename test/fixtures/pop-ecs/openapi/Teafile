@@ -1,0 +1,12 @@
+{
+  "scope": "alibabacloud",
+  "name": "OpenApiV2",
+  "version": "0.1.32",
+  "main": "./main.tea",
+  "releases": {
+    "go": "github.com/alibabacloud-go/darabonba-openapi/v2/client:v2.2.7"
+  },
+  "exports": {
+    "OpenApiUtil": "./utils.dara"
+  }
+}

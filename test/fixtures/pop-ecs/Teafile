@@ -1,0 +1,16 @@
+{
+  "name": "Ecs20140526",
+  "scope": "alibabacloud",
+  "version": "0.0.1",
+  "main": "./main.tea",
+  "go": {
+    "mapAndSliceWithoutOmitempty": false
+  },
+  "libraries": {
+    "OpenApi": "alibabacloud:OpenApiV2:*",
+    "GatewayClient": "alibabacloud:GatewayPOPV2:*"
+  },
+  "releases": {
+    "go": "github.com/alibabacloud-go/ecs-20140526/client:v1.0.0"
+  }
+}
